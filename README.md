@@ -64,7 +64,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/rafiq-xyz/ig-unfollower-extension.git
+git clone https://github.com/rapoii/ig-unfollower-extension.git
 cd ig-unfollower-extension
 ```
 
@@ -114,7 +114,7 @@ cd ig-unfollower-extension
 ## 🏗️ Architecture
 
 ```
-ig-unfollower-extension/
+rapoii/ig-unfollower-extension
 ├── manifest.json                 # Chrome Extension Manifest V3
 ├── background/
 │   └── service-worker.js         # State machine, timing, persistence
@@ -224,7 +224,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/rafiq-xyz">Rafi Permana</a>
+  Made with ❤️ by <a href="https://github.com/rapoii">Rafi Permana</a>
   <br>
   <sub>Industrial Engineering Student — Universitas Sultan Ageng Tirtayasa</sub>
 </p>
