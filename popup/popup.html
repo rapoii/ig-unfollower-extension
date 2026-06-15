@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IG Non-Follower Remover</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>IG Non-Follower Remover</h1>
+    </header>
+
+    <!-- Idle / Error state -->
+    <section id="section-idle" class="section">
+      <p class="subtitle">Find out who doesn't follow you back and remove them.</p>
+      <div id="error-banner" class="error-banner" style="display:none;"></div>
+      <button id="btn-scan" class="btn btn-primary">🔍 Scan Followers</button>
+      <div id="last-scan-info" class="info-small" style="display:none;"></div>
+    </section>
+
+    <!-- Scanning state -->
+    <section id="section-scanning" class="section" style="display:none;">
+      <div class="spinner"></div>
+      <p>Scanning your account...</p>
+      <p id="scan-detail" class="info-small"></p>
+    </section>
+
+    <!-- Ready state (results) -->
+    <section id="section-ready" class="section" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat"><span id="stat-followers">0</span><small>Followers</small></div>
+        <div class="stat"><span id="stat-following">0</span><small>Following</small></div>
+        <div class="stat highlight"><span id="stat-nonfollowers">0</span><small>Non-Followers</small></div>
+      </div>
+      <div class="controls">
+        <label><input type="checkbox" id="chk-select-all" checked> Select All</label>
+        <button id="btn-unfollow" class="btn btn-danger">🚫 Unfollow Selected (<span id="selected-count">0</span>)</button>
+      </div>
+      <div id="nonfollowers-list" class="user-list"></div>
+      <div class="actions-row">
+        <button id="btn-export" class="btn btn-secondary">📄 Export CSV</button>
+        <button id="btn-rescan" class="btn btn-secondary">🔄 Re-scan</button>
+        <button id="btn-clear" class="btn btn-secondary btn-small">🗑️ Clear</button>
+      </div>
+    </section>
+
+    <!-- Unfollowing state -->
+    <section id="section-unfollowing" class="section" style="display:none;">
+      <p class="subtitle">Unfollowing in progress...</p>
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="unfollow-detail" class="info-small"></p>
+      <p id="unfollow-eta" class="info-small"></p>
+      <div id="unfollow-error" class="error-banner" style="display:none;"></div>
+      <div class="actions-row">
+        <button id="btn-pause" class="btn btn-secondary">⏸️ Pause</button>
+        <button id="btn-stop" class="btn btn-danger">⏹️ Stop</button>
+      </div>
+    </section>
+
+    <!-- Done state -->
+    <section id="section-done" class="section" style="display:none;">
+      <p class="success-msg">✅ Unfollow complete!</p>
+      <p id="done-detail" class="info-small"></p>
+      <button id="btn-fresh-scan" class="btn btn-primary">🔍 New Scan</button>
+    </section>
+
+    <!-- Settings (collapsible) -->
+    <details class="settings-panel">
+      <summary>⚙️ Settings</summary>
+      <div class="settings-body">
+        <label>Min delay (sec): <input type="number" id="set-delay-min" min="1" max="600" value="45"></label>
+        <label>Max delay (sec): <input type="number" id="set-delay-max" min="1" max="600" value="90"></label>
+        <label>Cooldown every N: <input type="number" id="set-cooldown-n" min="1" max="100" value="10"></label>
+        <label>Cooldown duration (sec): <input type="number" id="set-cooldown-sec" min="1" max="3600" value="300"></label>
+        <label>Daily cap (0=no limit): <input type="number" id="set-daily-cap" min="0" max="9999" value="0"></label>
+        <hr style="border-color:rgba(255,255,255,0.1);margin:8px 0;">
+        <small style="color:#aaa;">Telegram Log Forwarding</small>
+        <label>Bot Token: <input type="text" id="set-tg-token" placeholder="Bot token dari @BotFather" style="width:100%;font-size:11px;"></label>
+        <label>Chat ID: <input type="text" id="set-tg-chat" placeholder="Chat ID atau @username"></label>
+        <button id="btn-save-settings" class="btn btn-secondary btn-small">Save Settings</button>
+      </div>
+    </details>
+
+    <!-- Log Panel -->
+    <details class="log-panel" id="log-panel">
+      <summary>📋 Activity Log <span id="log-count" class="log-count">0</span></summary>
+      <div id="log-entries" class="log-entries"></div>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button id="btn-send-log" class="btn btn-primary btn-small" style="flex:1;">📤 Send to Telegram</button>
+        <button id="btn-copy-log" class="btn btn-secondary btn-small" style="flex:1;">📋 Copy</button>
+        <button id="btn-clear-log" class="btn btn-secondary btn-small">Clear</button>
+      </div>
+    </details>
+
+    <footer>
+      <small>Tip: keep delays above 30s to avoid action blocks. Daily cap 0 = no limit.</small>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
