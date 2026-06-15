@@ -1,227 +1,230 @@
-<div align="center">
+<p align="center">
+  <img src="assets/banner.svg" alt="IG Non-Follower Remover" width="100%">
+</p>
 
-<img src="https://img.shields.io/badge/Chrome%20Extension-Manifest%20V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Extension MV3">
-<img src="https://img.shields.io/badge/Instagram-API-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram API">
-<img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+<p align="center">
+  <strong>Chrome Extension to find and unfollow Instagram users who don't follow you back</strong>
+</p>
 
-<br><br>
-
-# 🚫 IG Non-Follower Remover
-
-**Chrome Extension untuk unfollow Instagram users yang ga followback kamu.**
-
-Scan followers & following → diff otomatis → unfollow yang ga follback dengan rate limiting yang aman.
-
-<br>
-
-<img src="preview.png" alt="IG Non-Follower Remover Preview" width="400">
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Chrome-Extension-orange?logo=googlechrome" alt="Chrome Extension">
+  <img src="https://img.shields.io/badge/Manifest-V3-blue" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/Version-1.0.0-green" alt="Version">
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License">
+  <img src="https://img.shields.io/badge/Instagram-API-pink?logo=instagram" alt="Instagram API">
+</p>
 
 ---
 
 ## ✨ Features
 
-| Feature | Deskripsi |
-|---------|-----------|
-| 🔍 **Auto Scan** | Scan semua followers & following via IG internal API |
-| 🎯 **Smart Diff** | Otomatis deteksi siapa yang ga followback |
-| 🚫 **Batch Unfollow** | Unfollow banyak sekaligus dengan progress tracking |
-| ⏱️ **Rate Limiting** | Random delay, cooldown, daily cap — hindari action block |
-| 🔀 **Anti-Detection** | Shuffle order, random interval, serialized requests |
-| 📊 **Activity Log** | Real-time log panel di popup + kirim ke Telegram |
-| 📤 **Export CSV** | Export list non-followers ke file CSV |
-| 💾 **Session Persistent** | Resume scan/unfollow yang terputus |
-| 🎨 **Dark Theme** | UI gelap dengan aksen gradient IG |
-| 🌐 **Universal** | Bisa dipake di akun IG manapun |
+<table>
+<tr>
+<td align="center" width="25%">
+<img src="assets/icon-scan.svg" width="64"><br>
+<strong>Smart Scan</strong><br>
+<sub>Auto-detect your account and scan all followers & following via IG REST API with pagination support</sub>
+</td>
+<td align="center" width="25%">
+<img src="assets/icon-unfollow.svg" width="64"><br>
+<strong>Auto Unfollow</strong><br>
+<sub>Selectively unfollow non-followers with randomized delays and anti-detection measures</sub>
+</td>
+<td align="center" width="25%">
+<img src="assets/icon-safe.svg" width="64"><br>
+<strong>Safe & Secure</strong><br>
+<sub>Rate limiting, cooldown periods, daily caps, and auto-pause on action blocks</sub>
+</td>
+<td align="center" width="25%">
+<img src="assets/icon-telegram.svg" width="64"><br>
+<strong>Telegram Logs</strong><br>
+<sub>Forward activity logs to Telegram for monitoring. Built-in bot integration</sub>
+</td>
+</tr>
+</table>
 
----
+## 🚀 How It Works
+
+```
+┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
+│  Popup UI   │────▶│  Service     │────▶│  Content Script  │
+│  (Control)  │◀────│  Worker      │◀────│  (IG API calls)  │
+└─────────────┘     │  (State mgmt)│     └─────────────────┘
+                    └──────────────┘
+```
+
+1. **Scan** — Content script fetches your followers and following lists from Instagram's internal REST API (`/api/v1/friendships/`)
+2. **Diff** — Computes non-followers (following ∖ followers) using O(n) Set lookup
+3. **Select** — Browse the list with checkboxes, select all/none
+4. **Unfollow** — Serial unfollow requests with random 45-90s delays, Fisher-Yates shuffle, and auto-cooldown every N unfollows
 
 ## 📦 Installation
 
-### Manual (Developer Mode)
+### From Source (Developer Mode)
 
 ```bash
-# 1. Clone repo
-git clone https://github.com/rapoii/ig-unfollower-extension.git
-
-# 2. Buka Chrome → Extensions
-chrome://extensions
-
-# 3. Enable Developer Mode (toggle di kanan atas)
-
-# 4. Load Unpacked → pilih folder yang di-clone
+# Clone the repository
+git clone https://github.com/rafiq-xyz/ig-unfollower-extension.git
+cd ig-unfollower-extension
 ```
 
-### Download ZIP
+1. Open Chrome and navigate to `chrome://extensions/`
+2. Enable **Developer Mode** (toggle in top-right)
+3. Click **Load Unpacked**
+4. Select the `ig-unfollower-extension` folder
+5. The extension icon appears in your toolbar
 
-1. Klik **Code** → **Download ZIP** di GitHub
-2. Extract ZIP
-3. Ikuti step 2-4 di atas
+<p align="center">
+  <img src="https://img.shields.io/badge/⚠️_Important-red" alt="Important">
+</p>
 
----
+> **You must refresh any open Instagram tabs after installing.** The content script needs to inject into the page.
 
-## 🚀 Cara Pakai
+## 🎯 Usage
 
-### 1. Scan
+### Basic Scan & Unfollow
 
-```
-Buka instagram.com → Login → Klik extension icon → Scan Followers
-```
+1. Open [instagram.com](https://www.instagram.com) and make sure you're logged in
+2. Navigate to your profile page (e.g., `instagram.com/your.username/`)
+3. Click the extension icon in the toolbar
+4. Click **🔍 Scan Followers**
+5. Wait for the scan to complete (progress shown in overlay)
+6. Review the non-followers list, select who to unfollow
+7. Click **🚫 Unfollow Selected**
 
-Extension otomatis:
-- Deteksi username dari URL
-- Fetch semua followers (paginated, 100/request)
-- Fetch semua following
-- Hitung diff → yang ga followback
+### Activity Logs
 
-### 2. Review & Select
+- Click **📋 Activity Log** at the bottom of the popup to expand
+- All operations are logged with timestamps: `[SW]`, `[CS]`, `[API]`
+- **📤 Send to Telegram** — Forward logs to your Telegram bot
+- **📋 Copy** — Copy logs to clipboard
 
-- List non-followers muncul dengan avatar + nama
-- Centang/centang individu atau **Select All**
-- Klik **Unfollow Selected**
+### Settings
 
-### 3. Unfollow
+| Setting | Default | Description |
+|---------|---------|-------------|
+| Min delay (sec) | 45 | Minimum random delay between unfollows |
+| Max delay (sec) | 90 | Maximum random delay between unfollows |
+| Cooldown every N | 10 | Pause for cooldown after this many unfollows |
+| Cooldown duration (sec) | 300 | How long to pause during cooldown |
+| Daily cap | 0 | Max unfollows per day (0 = no limit) |
+| Bot Token | — | Telegram bot token for log forwarding |
+| Chat ID | — | Telegram chat ID to receive logs |
 
-Extension jalan otomatis dengan:
-- Random delay antar unfollow (default 45-90 detik)
-- Cooldown tiap N unfollow (default 10 unfollow → pause 5 menit)
-- Progress bar + ETA real-time
-- Pause/Stop kapan aja
-
-### 4. Export
-
-Klik **Export CSV** untuk download list non-followers sebagai file CSV.
-
----
-
-## ⚙️ Settings
-
-| Setting | Default | Deskripsi |
-|---------|---------|-----------|
-| Min delay (sec) | 45 | Delay minimum antar unfollow |
-| Max delay (sec) | 90 | Delay maximum antar unfollow |
-| Cooldown every N | 10 | Pause tiap N unfollow |
-| Cooldown duration (sec) | 300 | Lama pause cooldown |
-| Daily cap | 0 | Batas unfollow/hari (0 = tanpa batas) |
-| Bot Token | — | Telegram bot token untuk forwarding log |
-| Chat ID | — | Telegram chat ID untuk terima log |
-
-### Tips Anti Block
-
-```
-✅ Delay > 30 detik
-✅ Cooldown tiap 10 unfollow
-✅ Jangan unfollow > 100/jam
-✅ Gunakan akun yang sudah aktif > 3 bulan
-✅ Scan dulu, unfollow nanti (jangan langsung mass unfollow)
-
-❌ Delay < 10 detik
-❌ Unfollow > 200 dalam 1 sesi
-❌ Gunakan di akun baru
-```
-
----
-
-## 📋 Activity Log & Telegram
-
-Extension punya built-in activity log yang nampilin semua proses secara real-time:
-
-```
-19:09:46 [SW] ← SCAN_REQUEST from popup
-19:09:46 [CS] Login check: true
-19:09:46 [API] GET /api/v1/friendships/123456/followers/
-19:09:46 [CS] Followers: 641
-19:09:46 [CS] 120 non-followers found
-```
-
-### Telegram Forwarding
-
-Masukin Bot Token + Chat ID di Settings → klik **📤 Send to Telegram** → log terkirim ke DM kamu.
-
----
-
-## 🏗️ Tech Stack
-
-```
-Chrome Extension Manifest V3
-├── Content Script    → IG API calls (same-origin cookies)
-├── Service Worker    → State machine, timing, persistence
-├── Popup             → UI, settings, log panel
-└── Lib
-    ├── api-client    → REST API wrapper
-    ├── diff-engine   → Followers ∩ Following diff
-    └── constants     → Shared config
-```
-
-### IG API Endpoints
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/api/v1/users/web_profile_info/` | GET | Resolve user ID |
-| `/api/v1/friendships/{id}/followers/` | GET | Get followers list |
-| `/api/v1/friendships/{id}/following/` | GET | Get following list |
-| `/api/v1/friendships/destroy/{id}/` | POST | Unfollow user |
-
----
-
-## ⚠️ Disclaimer
-
-> **Gunakan dengan resiko sendiri.**
->
-> Automasi akun Instagram melanggar Terms of Service Instagram.
-> Extension ini dibuat untuk tujuan edukasi.
-> Kami tidak bertanggung jawab atas action block, suspend, atau banned yang mungkin terjadi.
-
----
-
-## 📁 Project Structure
+## 🏗️ Architecture
 
 ```
 ig-unfollower-extension/
-├── manifest.json              # MV3 manifest
-├── icons/                     # Extension icons
+├── manifest.json                 # Chrome Extension Manifest V3
+├── background/
+│   └── service-worker.js         # State machine, timing, persistence
+├── content/
+│   └── ig-interactor.js          # IG API calls, floating overlay
+├── lib/
+│   ├── api-client.js             # REST API wrapper
+│   ├── constants.js              # Shared constants
+│   └── diff-engine.js            # Followers diff algorithm
+├── popup/
+│   ├── popup.html                # Popup UI structure
+│   ├── popup.css                 # Dark theme styling
+│   └── popup.js                  # Popup logic
+├── icons/
 │   ├── icon16.png
 │   ├── icon48.png
 │   └── icon128.png
-├── background/
-│   └── service-worker.js      # State machine + orchestration
-├── content/
-│   └── ig-interactor.js       # IG API + floating overlay
-├── lib/
-│   ├── api-client.js          # REST API wrapper
-│   ├── constants.js           # Shared constants
-│   └── diff-engine.js         # Diff algorithm
-├── popup/
-│   ├── popup.html             # Extension popup UI
-│   ├── popup.css              # Dark theme styling
-│   └── popup.js               # Popup logic + log panel
+├── assets/
+│   ├── banner.svg
+│   └── icon-*.svg
 └── README.md
 ```
 
----
+### Component Responsibilities
+
+| Component | Role |
+|-----------|------|
+| **Content Script** | Runs on `instagram.com`. Makes all IG API calls (shares same-origin cookies). Shows floating progress overlay. |
+| **Service Worker** | Orchestrator. State machine (`idle → scanning → ready → unfollowing → done`). Manages delays, cooldowns, daily caps. Persists state in `chrome.storage.local`. |
+| **Popup** | UI-only. Sends commands to service worker, receives state updates. Dark theme with IG gradient accent. |
+
+### IG API Endpoints Used
+
+| Purpose | Endpoint | Method |
+|---------|----------|--------|
+| Get user ID | `/api/v1/users/web_profile_info/?username=` | GET |
+| Get followers | `/api/v1/friendships/{id}/followers/?count=100` | GET |
+| Get following | `/api/v1/friendships/{id}/following/?count=100` | GET |
+| Unfollow | `/api/v1/friendships/destroy/{id}/` | POST |
+
+### State Machine
+
+```
+IDLE ──▶ SCANNING_FOLLOWERS ──▶ SCANNING_FOLLOWING ──▶ READY
+                                                         │
+                                              ┌──────────┘
+                                              ▼
+                                         UNFOLLOWING ──▶ DONE
+                                              │
+                                              ▼
+                                           PAUSED
+                                     (rate limit / user)
+```
+
+## 🛡️ Anti-Detection & Safety
+
+- **Random delays** — 45-90s between unfollows (configurable)
+- **Fisher-Yates shuffle** — Randomized unfollow order
+- **Cooldown periods** — Auto-pause every N unfollows
+- **Daily caps** — Optional daily limit (configurable)
+- **Serialized requests** — One unfollow at a time, never parallel
+- **Standard headers** — Matches real IG web app requests exactly
+- **Auto-pause on blocks** — Stops immediately on 429/403 responses
+- **Exponential backoff** — Increases delays after rate limit hits
+
+## 🔐 Security
+
+- No `eval()` or remote code execution
+- Content scripts run in Chrome's isolated world
+- No hardcoded credentials or API keys
+- XSS-safe: uses `textContent` and `createElement` (no `innerHTML` with user data)
+- CSV injection prevention in export
+- Sender validation on message passing
+- No data sent to external servers (except optional Telegram log forwarding)
+
+## ⚠️ Disclaimer
+
+This extension interacts with Instagram's unofficial/internal API. Instagram does not provide a public API for unfollowing users. Using automation tools may violate Instagram's Terms of Service.
+
+**Use at your own risk.** The authors are not responsible for any consequences including but not limited to:
+- Temporary action blocks
+- Account restrictions
+- Permanent account suspension
+
+The extension includes safety features (delays, cooldowns, daily caps) to minimize risk, but cannot guarantee immunity from Instagram's detection systems.
 
 ## 🤝 Contributing
 
-1. Fork repo ini
-2. Buat branch (`git checkout -b feature/awesome`)
-3. Commit (`git commit -m 'Add awesome feature'`)
-4. Push (`git push origin feature/awesome`)
-5. Buat Pull Request
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Instagram for the platform (even if they don't want us automating)
+- Chrome Extensions documentation
+- The open-source community
 
 ---
 
-## 📄 License
-
-MIT License — bebas dipake, modifikasi, distribusi.
-
----
-
-<div align="center">
-
-**Made with ❤️ by [Rafi Permana](https://github.com/rapoii)**
-
-⭐ Star this repo kalau useful!
-
-</div>
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/rafiq-xyz">Rafi Permana</a>
+  <br>
+  <sub>Industrial Engineering Student — Universitas Sultan Ageng Tirtayasa</sub>
+</p>

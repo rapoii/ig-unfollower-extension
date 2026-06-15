@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#833ab4"/>
+      <stop offset="50%" style="stop-color:#fd1d1d"/>
+      <stop offset="100%" style="stop-color:#fcb045"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fcb045"/>
+      <stop offset="100%" style="stop-color:#fd1d1d"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="900" height="300" rx="16" fill="url(#bg)"/>
+  <rect width="900" height="300" rx="16" fill="rgba(0,0,0,0.15)"/>
+  <!-- Grid pattern -->
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+  </pattern>
+  <rect width="900" height="300" fill="url(#grid)"/>
+  <!-- Icon -->
+  <circle cx="120" cy="150" r="60" fill="rgba(255,255,255,0.15)" filter="url(#shadow)"/>
+  <text x="120" y="170" text-anchor="middle" font-size="60" fill="white">🔍</text>
+  <!-- Title -->
+  <text x="220" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="bold" fill="white" filter="url(#shadow)">IG Non-Follower</text>
+  <text x="220" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="bold" fill="url(#glow)" filter="url(#shadow)">Remover</text>
+  <!-- Subtitle -->
+  <text x="220" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="rgba(255,255,255,0.85)">Chrome Extension to find &amp; unfollow Instagram non-followers</text>
+  <!-- Version badge -->
+  <rect x="220" y="240" width="70" height="28" rx="14" fill="rgba(255,255,255,0.2)"/>
+  <text x="255" y="260" text-anchor="middle" font-family="monospace" font-size="14" fill="white">v1.0.0</text>
+  <!-- Chrome badge -->
+  <rect x="300" y="240" width="100" height="28" rx="14" fill="rgba(255,255,255,0.2)"/>
+  <text x="350" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="white">Manifest V3</text>
+  <!-- Stars -->
+  <text x="780" y="80" font-size="20" fill="rgba(255,255,255,0.3)">★ ★ ★</text>
+  <text x="800" y="110" font-size="16" fill="rgba(255,255,255,0.2)">★ ★</text>
+</svg>
